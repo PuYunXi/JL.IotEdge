@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+        <RootNamespace>JL.IotEdge</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\modules\MqttServer\src\JL.IotEdge.Mqtt.Application.Contracts\JL.IotEdge.Mqtt.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\..\plugins\DriverPluginInterface\DriverPluginInterface.csproj" />
+        <ProjectReference Include="..\JL.IotEdge.Domain.Shared\JL.IotEdge.Domain.Shared.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.0" />
+        <PackageReference Include="Volo.Abp.Account.Application.Contracts" Version="8.1.1" />
+        <PackageReference Include="Volo.Abp.AspNetCore.Mvc.Contracts" Version="8.1.1" />
+        <PackageReference Include="Volo.Abp.Authorization" Version="8.1.1" />
+        <PackageReference Include="Volo.Abp.Ddd.Application.Contracts" Version="8.1.1" />
+        <PackageReference Include="Volo.Abp.Identity.Application.Contracts" Version="8.1.1" />
+        <PackageReference Include="Volo.Abp.ObjectExtending" />
+        <PackageReference Include="Volo.Abp.PermissionManagement.Application.Contracts" Version="8.1.1" />
+        <PackageReference Include="Volo.Abp.SettingManagement.Application.Contracts" Version="8.1.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="DataDictionaries\Dtos\" />
+    </ItemGroup>
+
+
+</Project>

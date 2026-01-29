@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MQTTnet.AspNetCore" Version="4.3.6.1152" />
+      <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="8.1.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\JL.IotEdge.Mqtt.Application.Contracts\JL.IotEdge.Mqtt.Application.Contracts.csproj" />
+      <ProjectReference Include="..\JL.IotEdge.Mqtt.Application\JL.IotEdge.Mqtt.Application.csproj" />
+    </ItemGroup>
+
+</Project>

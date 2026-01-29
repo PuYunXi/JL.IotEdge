@@ -1,0 +1,979 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>JL.IotEdge.Domain.Shared</name>
+    </assembly>
+    <members>
+        <member name="F:JL.IotEdge.Basic.BasicManagementConsts.NameSpace">
+            <summary>名称空间</summary>
+        </member>
+        <member name="F:JL.IotEdge.Basic.BasicManagementConsts.DefaultCultureName">
+            <summary>默认语言</summary>
+        </member>
+        <member name="T:JL.IotEdge.Core.Guard">
+            <summary>
+            参数合法性检查类
+            </summary>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.NotNull``1(``0,System.String)">
+            <summary>
+            检查参数不能为空引用，
+            </summary>
+            <param name="value"></param>
+            <param name="valueName">参数名称</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.NotNullOrEmpty(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            检查字符串不能为空引用或空字符串，
+            </summary>
+            <param name="value"></param>
+            <param name="valueName">参数名称。</param>
+            <param name="maxLength">字符串允许的最大长度。</param>
+            <param name="minLength">字符串允许的最小长度。0表示不限制最小长度</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.NotNullOrWhiteSpace(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            检查字符串不能为空引用或全部为空白，
+            </summary>
+            <param name="value">需检查的字符串</param>
+            <param name="valueName">参数名称。</param>
+            <param name="maxLength">字符串允许的最大长度。</param>
+            <param name="minLength">字符串允许的最小长度。0表示不限制最小长度</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.Length(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            检查字符串长度是否超过最大长度，或低于最小长度，
+            </summary>
+            <param name="value">需检查的字符串。</param>
+            <param name="valueName">参数名称。</param>
+            <param name="maxLength">字符串允许的最大长度。</param>
+            <param name="minLength">字符串要求的最小长度。0表示不限制最小长度</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.NotEmpty(System.Guid,System.String)">
+            <summary>
+            检查Guid值不能为Guid.Empty
+            </summary>
+            <param name="value"></param>
+            <param name="valueName">参数名称。</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.NotNullOrEmpty``1(System.Collections.Generic.IReadOnlyList{``0},System.String)">
+            <summary>
+            检查集合不能为空引用或空集合，
+            </summary>
+            <typeparam name="T">集合项的类型。</typeparam>
+            <param name="list"></param>
+            <param name="valueName">参数名称。</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.LessThan``1(``0,System.String,``0,System.Boolean)">
+            <summary>
+            检查参数必须小于[或可等于，参数<paramref name="canEqual"/>]指定值，
+            </summary>
+            <typeparam name="T">参数类型。</typeparam>
+            <param name="value"></param>
+            <param name="valueName">参数名称。</param>
+            <param name="target">要比较的值。</param>
+            <param name="canEqual">是否可等于。</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.GreaterThan``1(``0,System.String,``0,System.Boolean)">
+            <summary>
+            检查参数必须大于[或可等于，参数<paramref name="canEqual"/>]指定值，
+            </summary>
+            <typeparam name="T">参数类型。</typeparam>
+            <param name="value">需检查的参数。</param>
+            <param name="valueName">参数名称。</param>
+            <param name="target">要比较的值。</param>
+            <param name="canEqual">是否可等于。</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.Between``1(``0,System.String,``0,``0,System.Boolean,System.Boolean)">
+            <summary>
+            检查参数必须在指定范围之间
+            </summary>
+            <typeparam name="T">参数类型。</typeparam>
+            <param name="value">需检查的参数。</param>
+            <param name="valueName">参数名称。</param>
+            <param name="start">比较范围的起始值。</param>
+            <param name="end">比较范围的结束值。</param>
+            <param name="startEqual">是否可等于起始值</param>
+            <param name="endEqual">是否可等于结束值</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.DirectoryExists(System.String,System.String)">
+            <summary>
+            检查指定路径的文件夹必须存在，
+            </summary>
+            <param name="directory">需检查的路径。</param>
+            <param name="parameterName">参数名称。</param>
+        </member>
+        <member name="M:JL.IotEdge.Core.Guard.FileExists(System.String,System.String)">
+            <summary>
+            检查指定路径的文件必须存在，否则抛出
+            </summary>
+            <param name="filename"></param>
+            <param name="valueName">参数名称。</param>
+        </member>
+        <member name="T:JL.IotEdge.Core.IotEdgeSettingConsts.ControlType">
+            <summary>
+            前端控件类型
+            </summary>
+        </member>
+        <member name="T:JL.IotEdge.Core.PagingBase">
+            <summary>
+            分页查询时使用的Dto类型
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.Core.PagingBase.PageIndex">
+            <summary>
+            当前页面.默认从1开始
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.Core.PagingBase.PageSize">
+            <summary>
+            每页多少条.每页显示多少记录
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.Core.PagingBase.SkipCount">
+            <summary>
+            跳过多少条
+            </summary>
+        </member>
+        <member name="F:JL.IotEdge.DataDictionaries.DataDictionaryManagementConsts.NameSpace">
+            <summary>名称空间</summary>
+        </member>
+        <member name="F:JL.IotEdge.DataDictionaries.DataDictionaryManagementConsts.DefaultCultureName">
+            <summary>默认语言</summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDetailDto.DataDictionaryId">
+            <summary>
+            所属字典Id
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDetailDto.Code">
+            <summary>
+            字典明细编码
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDetailDto.Order">
+            <summary>
+            展现列表时排序用
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDetailDto.DisplayText">
+            <summary>
+            英文显示名
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDetailDto.Description">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDetailDto.IsEnabled">
+            <summary>
+            启/停用(默认启用)
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDto.TenantId">
+            <summary>
+            租户id
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDto.Code">
+            <summary>
+            字典编码
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDto.DisplayText">
+            <summary>
+            显示名
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDto.Description">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:JL.IotEdge.DataDictionaries.Dto.DataDictionaryDto.Details">
+            <summary>
+            字典明细集合
+            </summary>
+        </member>
+        <member name="T:JL.IotEdge.Enums.EnumCommunicationStatus">
+            <summary>
+            设备通信状态
+            </summary>
+        </member>
+        <member name="F:JL.IotEdge.IotEdgeDomainSharedConsts.NameSpace">
+            <summary>名称空间</summary>
+        </member>
+        <member name="F:JL.IotEdge.IotEdgeDomainSharedConsts.DefaultCultureName">
+            <summary>默认语言</summary>
+        </member>
+        <member name="F:JL.IotEdge.Localization.IotEdgeLocalizationConsts.NameSpace">
+            <summary>
+            名称空间
+            </summary>
+        </member>
+        <member name="F:JL.IotEdge.Localization.IotEdgeLocalizationConsts.DefaultCultureName">
+            <summary>
+            默认语言
+            </summary>
+        </member>
+        <member name="F:JL.IotEdge.Localization.IotEdgeLocalizationConsts.DefaultLocalizationResourceVirtualPath">
+            <summary>
+            默认本地化文件虚拟路径
+            </summary>
+        </member>
+        <member name="T:System.BooleanExtensions">
+            <summary>
+            布尔值<see cref="T:System.Boolean"/>类型的扩展辅助操作类
+            </summary>
+        </member>
+        <member name="M:System.BooleanExtensions.ToLower(System.Boolean)">
+            <summary>
+            把布尔值转换为小写字符串
+            </summary>
+        </member>
+        <member name="M:System.BooleanExtensions.TrueThrow(System.Boolean,System.Exception)">
+            <summary>
+            如果条件成立，则抛出异常
+            </summary>
+        </member>
+        <member name="T:System.Collections.Generic.CollectionExtensions">
+            <summary>
+            集合扩展方法
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.CollectionExtensions.AddIf``1(System.Collections.Generic.ICollection{``0},``0,System.Boolean)">
+            <summary>
+            如果条件成立，添加项
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.CollectionExtensions.AddIf``1(System.Collections.Generic.ICollection{``0},``0,System.Func{System.Boolean})">
+            <summary>
+            如果条件成立，添加项
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.CollectionExtensions.AddIfNotExist``1(System.Collections.Generic.ICollection{``0},``0,System.Func{``0,System.Boolean})">
+            <summary>
+            如果不存在，添加项
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.CollectionExtensions.AddIfNotNull``1(System.Collections.Generic.ICollection{``0},``0)">
+            <summary>
+            如果不为空，添加项
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.CollectionExtensions.GetOrAdd``1(System.Collections.Generic.ICollection{``0},System.Func{``0,System.Boolean},System.Func{``0})">
+            <summary>
+            获取对象，不存在对使用委托添加对象
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.CollectionExtensions.IsContinuous(System.Collections.Generic.List{System.Int32})">
+            <summary>
+            判断数字集合是否是连续的
+            </summary>
+            <returns>如果参数集合为null或空集合，则返回false</returns>
+        </member>
+        <member name="T:System.DateTimeExtensions">
+            <summary>
+            时间扩展操作类
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.IsWeekend(System.DateTime)">
+            <summary>
+            当前时间是否周末
+            </summary>
+            <param name="dateTime">时间点</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.DateTimeExtensions.IsWeekday(System.DateTime)">
+            <summary>
+            当前时间是否工作日
+            </summary>
+            <param name="dateTime">时间点</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToYyyyMmDd(System.DateTime)">
+            <summary>
+            将时间类型转成int类型. 例如 2021-09-01 => 20210901
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToYyyyMm(System.DateTime)">
+            <summary>
+            将时间类型转成int类型. 例如 2021-09-01 => 202109
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToCurrentDateMaxDateTime(System.Nullable{System.DateTime})">
+            <summary>
+            获取指定日期 当天的最大时间
+            例如 2021-09-10 11:22:33.123 转换后 2021-09-10 23:59:59.999
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToCurrentDateMaxDateTime(System.DateTime)">
+            <summary>
+            获取指定日期 当天的最大时间
+            例如 2021-09-10 11:22:33.123 转换后 2021-09-10 23:59:59.999
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToCurrentDateMinDateTime(System.Nullable{System.DateTime})">
+            <summary>
+            获取指定日期 当天的最小时间
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToCurrentDateMinDateTime(System.DateTime)">
+            <summary>
+            获取指定日期 当天的最小时间
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToNextSecondDateTime(System.Nullable{System.DateTime})">
+            <summary>
+            获取指定时间的下一秒
+            例如 2021-09-10 11:11:11.1234567 转换后 2021-09-10 11:11:12.0000000
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToUnixTimeSeconds(System.DateTime)">
+             <summary>
+             转为秒级时间戳
+             <param name="dateTime">时间</param>
+             <remarks>
+            时间戳实际就是当前时间距离1970年1月1日0点0时0分0秒（转换成北京时间是1970年1月1日8点0时0分0秒）距离你要计算的时间的秒数或者毫秒数 一般来说：我们用的时间戳到秒的话是10位，到毫秒的话是13位
+             </remarks>
+             </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToUnixTimeSeconds(System.Nullable{System.DateTime})">
+            <summary>
+            转为秒级时间戳
+            <param name="dateTime">时间</param>
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToUnixTimeMilliseconds(System.DateTime)">
+            <summary>
+            转为毫秒级时间戳
+            <param name="dateTime">时间</param>
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToUnixTimeMilliseconds(System.Nullable{System.DateTime})">
+            <summary>
+            转为毫秒级时间戳
+            <param name="dateTime">时间</param>
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToDateTimeBySecondTimeStamp(System.Int64,System.TimeZoneInfo)">
+            <summary>
+            秒级时间戳转为时间
+            <param name="timestamp">时间</param>
+            <param name="timeZoneInfo">默认 TimeZoneInfo.Utc</param>
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToDateTimeBySecondTimeStamp(System.Nullable{System.Int64},System.TimeZoneInfo)">
+            <summary>
+            秒级时间戳转为时间
+            <param name="timestamp">时间戳</param>
+            <param name="timeZoneInfo">默认 TimeZoneInfo.Utc</param>
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToDateTimeByMilliSecondTimeStamp(System.Int64,System.TimeZoneInfo)">
+            <summary>
+            毫秒级时间戳转为时间
+            <param name="timestamp">时间戳</param>
+            <param name="timeZoneInfo">默认 TimeZoneInfo.Utc</param>
+            </summary>
+        </member>
+        <member name="M:System.DateTimeExtensions.ToDateTimeByMilliSecondTimeStamp(System.Nullable{System.Int64},System.TimeZoneInfo)">
+            <summary>
+            毫秒级时间戳转为时间
+            <param name="timestamp">时间戳</param>
+            <param name="timeZoneInfo">默认 TimeZoneInfo.Utc</param>
+            </summary>
+        </member>
+        <member name="T:System.DecimalExtensions">
+            <summary>
+            Decimal扩展操作类
+            </summary>
+        </member>
+        <member name="M:System.DecimalExtensions.TrimEndZero(System.Decimal)">
+            <summary>
+            移除小数点后面的零
+            </summary>
+        </member>
+        <member name="M:System.DecimalExtensions.TrimEndZero(System.Nullable{System.Decimal})">
+            <summary>
+            移除小数点后面的零
+            </summary>
+        </member>
+        <member name="T:System.EnumExtensions">
+            <summary>
+            枚举<see cref="T:System.Enum"/>的扩展辅助操作方法
+            </summary>
+        </member>
+        <member name="M:System.EnumExtensions.ToDescription(System.Enum)">
+            <summary>
+            获取枚举项上的<see cref="T:System.ComponentModel.DescriptionAttribute"/>特性的文字描述
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:System.EnumExtensions.Each(System.Type,System.Action{System.String,System.String,System.String,System.Object})">
+            <summary>
+            枚举遍历，返回枚举的名称、值、特性
+            </summary>
+            <param name="enumType">枚举类型</param>
+            <param name="action">回调函数</param>
+        </member>
+        <member name="M:System.EnumExtensions.ToEnumDescriptionString(System.Int16,System.Type)">
+            <summary>
+            根据枚举类型值返回枚举定义Description属性
+            </summary>
+            <param name="value"></param>
+            <param name="enumType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:System.EnumExtensions.GetEnumTypeValueList``1">
+            <summary>
+            将指定枚举转换为字典.
+            枚举的Description为字典的Key,枚举的Value为字典的Value
+            </summary>
+            <typeparam name="T">指定枚举</typeparam>
+        </member>
+        <member name="M:System.EnumExtensions.GetEnumTypeList``1">
+            <summary>
+            将指定枚举转换为字典.
+            枚举的Description为字典的Key,枚举为字典的Value
+            </summary>
+            <typeparam name="T">指定枚举</typeparam>
+        </member>
+        <member name="M:System.EnumExtensions.GetEnumTypeDescriptionNameList``1">
+            <summary>
+            将指定枚举转换为字典.
+            枚举的Description为字典的Key,枚举的Name为字典的Value
+            </summary>
+            <typeparam name="T">指定枚举</typeparam>
+        </member>
+        <member name="M:System.EnumExtensions.GetEnumTypeValueNameList``1">
+            <summary>
+            将指定枚举转换为字典.
+            枚举的Name为字典的Key,枚举的Description为字典的Value
+            </summary>
+            <typeparam name="T">指定枚举</typeparam>
+        </member>
+        <member name="M:System.EnumExtensions.GetStringKeyValueList``1">
+            <summary>
+            将指定枚举转换为字典.
+            枚举的Name为字典的Key,枚举的Description为字典的Value
+            </summary>
+            <typeparam name="TModel">指定枚举</typeparam>
+        </member>
+        <member name="M:System.EnumExtensions.GetEnumKeyValueList``1">
+            <summary>
+            将指定枚举转换为字典.
+            枚举的Description为字典的Key,枚举为字典的Value
+            </summary>
+            <typeparam name="TModel">指定枚举</typeparam>
+        </member>
+        <member name="T:System.ExceptionExtensions">
+            <summary>
+            异常操作扩展
+            </summary>
+        </member>
+        <member name="M:System.ExceptionExtensions.FormatMessage(System.Exception,System.Boolean)">
+            <summary>
+            格式化异常消息
+            </summary>
+            <param name="e">异常对象</param>
+            <param name="isHideStackTrace">是否隐藏异常规模信息</param>
+            <returns>格式化后的异常信息字符串</returns>
+        </member>
+        <member name="M:System.ExceptionExtensions.ThrowIf(System.Exception,System.Boolean)">
+            <summary>
+            如果条件成立，则抛出异常
+            </summary>
+        </member>
+        <member name="M:System.ExceptionExtensions.ThrowIf(System.Exception,System.Func{System.Boolean})">
+            <summary>
+            如果条件成立，则抛出异常
+            </summary>
+        </member>
+        <member name="T:System.Int32Extensions">
+            <summary>
+            int 扩展方法
+            </summary>
+        </member>
+        <member name="M:System.Int32Extensions.YyyyMmDdToTime(System.Int32)">
+            <summary>
+            将 <see cref="M:System.DateTimeExtensions.ToYyyyMmDd(System.DateTime)"/> 反转换.
+            例如 20210826 => 2021-08-26
+            </summary>
+        </member>
+        <member name="T:System.LongExtensions">
+            <summary>
+            long<see cref="T:System.Int64"/>的扩展辅助操作方法
+            </summary>
+        </member>
+        <member name="M:System.LongExtensions.ToLocalTimeDateBySeconds(System.Int64)">
+            <summary>
+             时间戳转本地时间-时间戳精确到秒
+            </summary> 
+        </member>
+        <member name="M:System.LongExtensions.ToLocalTimeDateByMilliseconds(System.Int64)">
+            <summary>
+             时间戳转本地时间-时间戳精确到毫秒
+            </summary> 
+        </member>
+        <member name="T:System.Reflection.MemberInfoExtensions">
+            <summary>
+            成员<see cref="T:System.Reflection.MemberInfo"/>的扩展辅助操作方法
+            </summary>
+        </member>
+        <member name="M:System.Reflection.MemberInfoExtensions.GetDescription(System.Reflection.MemberInfo,System.Boolean)">
+            <summary>
+            获取成员元数据的Description特性描述信息。
+            </summary>
+            <param name="member">成员元数据对象。</param>
+            <param name="inherit">是否搜索成员的继承链以查找描述特性。</param>
+            <returns>返回Description特性描述信息，如不存在则返回成员的名称。</returns>
+        </member>
+        <member name="M:System.Reflection.MemberInfoExtensions.HasAttribute``1(System.Reflection.MemberInfo,System.Boolean)">
+            <summary>
+            检查指定指定类型成员中是否存在指定的Attribute特性。
+            </summary>
+            <typeparam name="T">要检查的Attribute特性类型。</typeparam>
+            <param name="memberInfo">要检查的类型成员</param>
+            <param name="inherit">是否从继承中查找</param>
+            <returns>是否存在</returns>
+        </member>
+        <member name="M:System.Reflection.MemberInfoExtensions.GetAttribute``1(System.Reflection.MemberInfo,System.Boolean)">
+            <summary>
+            从类型成员获取指定Attribute特性
+            </summary>
+            <typeparam name="T">Attribute特性类型</typeparam>
+            <param name="memberInfo">类型类型成员</param>
+            <param name="inherit">是否从继承中查找</param>
+            <returns>存在返回第一个，不存在返回null</returns>
+        </member>
+        <member name="M:System.Reflection.MemberInfoExtensions.GetAttributes``1(System.Reflection.MemberInfo,System.Boolean)">
+            <summary>
+            从类型成员获取指定Attribute特性。
+            </summary>
+            <typeparam name="T">Attribute特性类型。</typeparam>
+            <param name="memberInfo">类型类型成员。</param>
+            <param name="inherit">是否从继承中查找。</param>
+            <returns>返回所有指定Attribute特性的数组。</returns>
+        </member>
+        <member name="T:System.Reflection.MethodInfoExtensions">
+            <summary>
+            方法<see cref="T:System.Reflection.MethodInfo"/>的扩展辅助操作方法
+            </summary>
+        </member>
+        <member name="M:System.Reflection.MethodInfoExtensions.IsAsync(System.Reflection.MethodInfo)">
+            <summary>
+            方法是否是异步
+            </summary>
+        </member>
+        <member name="M:System.Reflection.MethodInfoExtensions.IsOverridden(System.Reflection.MethodInfo)">
+            <summary>
+            返回当前方法信息是否是重写方法
+            </summary>
+            <param name="method">要判断的方法信息</param>
+            <returns>是否是重写方法</returns>
+        </member>
+        <member name="T:System.StringExtensions">
+            <summary>
+            字符串<see cref="T:System.String"/>类型的扩展辅助操作类
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsMatch(System.String,System.String,System.Boolean)">
+            <summary>
+            指示所指定的正则表达式在指定的输入字符串中是否找到了匹配项
+            </summary>
+            <param name="value">要搜索匹配项的字符串</param>
+            <param name="pattern">要匹配的正则表达式模式</param>
+            <param name="isContains">是否包含，否则全匹配</param>
+            <returns>如果正则表达式找到匹配项，则为 true；否则，为 false</returns>
+        </member>
+        <member name="M:System.StringExtensions.Match(System.String,System.String)">
+            <summary>
+            在指定的输入字符串中搜索指定的正则表达式的第一个匹配项
+            </summary>
+            <param name="value">要搜索匹配项的字符串</param>
+            <param name="pattern">要匹配的正则表达式模式</param>
+            <returns>一个对象，包含有关匹配项的信息</returns>
+        </member>
+        <member name="M:System.StringExtensions.ReplaceRegex(System.String,System.String,System.String)">
+            <summary>
+            在指定的输入字符串中匹配并替换符合指定正则表达式的子串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.Matches(System.String,System.String)">
+            <summary>
+            在指定的输入字符串中搜索指定的正则表达式的所有匹配项的字符串集合
+            </summary>
+            <param name="value"> 要搜索匹配项的字符串 </param>
+            <param name="pattern"> 要匹配的正则表达式模式 </param>
+            <returns> 一个集合，包含有关匹配项的字符串值 </returns>
+        </member>
+        <member name="M:System.StringExtensions.MatchFirstNumber(System.String)">
+            <summary>
+            在指定的输入字符串中匹配第一个数字字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.MatchLastNumber(System.String)">
+            <summary>
+            在指定字符串中匹配最后一个数字字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.MatchNumbers(System.String)">
+            <summary>
+            在指定字符串中匹配所有数字字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsMatchNumber(System.String)">
+            <summary>
+            检测指定字符串中是否包含数字
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsMatchNumber(System.String,System.Int32)">
+            <summary>
+            检测指定字符串是否全部为数字并且长度等于指定长度
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.Substring2(System.String,System.String,System.String)">
+            <summary>
+            用正则表达式截取字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.Substring2(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            用正则表达式截取字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsEmail(System.String)">
+            <summary>
+            是否电子邮件
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsIpAddress(System.String)">
+            <summary>
+            是否是IP地址
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsNumeric(System.String)">
+            <summary>
+            是否是整数
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsUnicode(System.String)">
+            <summary>
+            是否是Unicode字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsUrl(System.String)">
+            <summary>
+            是否Url字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsIdentityCardId(System.String)">
+            <summary>
+            是否身份证号，验证如下3种情况：
+            1.身份证号码为15位数字；
+            2.身份证号码为18位数字；
+            3.身份证号码为17位数字+1个字母
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsMobileNumber(System.String,System.Boolean)">
+            <summary>
+            是否手机号码
+            </summary>
+            <param name="value"></param>
+            <param name="isRestrict">是否按严格格式验证</param>
+        </member>
+        <member name="M:System.StringExtensions.IsNotNullOrEmpty(System.String)">
+            <summary>
+            判断指定的字符串不是 null、空。
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsNotNullOrWhiteSpace(System.String)">
+            <summary>
+            判断指定的字符串不是 null、空或者仅由空白字符组成
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.IsMissing(System.String)">
+            <summary>
+            指示指定的字符串是 null、空或者仅由空白字符组成
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.FormatWith(System.String,System.Object[])">
+            <summary>
+            为指定格式的字符串填充相应对象来生成字符串
+            </summary>
+            <param name="format">字符串格式，占位符以{n}表示</param>
+            <param name="args">用于填充占位符的参数</param>
+            <returns>格式化后的字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.ReverseString(System.String)">
+            <summary>
+            将字符串反转
+            </summary>
+            <param name="value">要反转的字符串</param>
+        </member>
+        <member name="M:System.StringExtensions.ToSingular(System.String)">
+            <summary>
+            单词复数变成单数形式
+            </summary>
+            <param name="word"></param>
+            <returns></returns>
+        </member>
+        <member name="M:System.StringExtensions.ToPlural(System.String)">
+            <summary>
+            单词单数变成复数形式
+            </summary>
+            <param name="word"></param>
+            <returns></returns>
+        </member>
+        <member name="M:System.StringExtensions.Split(System.String,System.String,System.Boolean)">
+            <summary>
+            以指定字符串作为分隔符将指定字符串分隔成数组
+            </summary>
+            <param name="value">要分割的字符串</param>
+            <param name="strSplit">字符串类型的分隔符</param>
+            <param name="removeEmptyEntries">是否移除数据中元素为空字符串的项</param>
+            <returns>分割后的数据</returns>
+        </member>
+        <member name="M:System.StringExtensions.TextLength(System.String)">
+            <summary>
+            支持汉字的字符串长度，汉字长度计为2
+            </summary>
+            <param name="value">参数字符串</param>
+            <returns>当前字符串的长度，汉字长度为2</returns>
+        </member>
+        <member name="M:System.StringExtensions.AddUrlQuery(System.String,System.String[])">
+            <summary>
+            给URL添加查询参数
+            </summary>
+            <param name="url">URL字符串</param>
+            <param name="queries">要添加的参数，形如："id=1,cid=2"</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.StringExtensions.GetUrlQuery(System.String,System.String)">
+            <summary>
+            获取URL中指定参数的值，不存在返回空字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.AddHashFragment(System.String,System.String)">
+            <summary>
+            给URL添加 # 参数
+            </summary>
+            <param name="url">URL字符串</param>
+            <param name="query">要添加的参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.StringExtensions.ToBase64String(System.Byte[])">
+            <summary>
+            将<see cref="T:System.Byte"/>[]数组转换为Base64字符串
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.ToBase64String(System.String,System.Text.Encoding)">
+            <summary>
+            将字符串转换为Base64字符串，默认编码为<see cref="P:System.Text.Encoding.UTF8"/>
+            </summary>
+            <param name="source">正常的字符串</param>
+            <param name="encoding">编码</param>
+            <returns>Base64字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.FromBase64String(System.String,System.Text.Encoding)">
+            <summary>
+            将Base64字符串转换为正常字符串，默认编码为<see cref="P:System.Text.Encoding.UTF8"/>
+            </summary>
+            <param name="base64String">Base64字符串</param>
+            <param name="encoding">编码</param>
+            <returns>正常字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.ToUrlDecode(System.String)">
+            <summary>
+            将字符串进行UrlDecode解码
+            </summary>
+            <param name="source">待UrlDecode解码的字符串</param>
+            <returns>UrlDecode解码后的字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.ToUrlEncode(System.String)">
+            <summary>
+            将字符串进行UrlEncode编码
+            </summary>
+            <param name="source">待UrlEncode编码的字符串</param>
+            <returns>UrlEncode编码后的字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.ToHtmlDecode(System.String)">
+            <summary>
+            将字符串进行HtmlDecode解码
+            </summary>
+            <param name="source">待HtmlDecode解码的字符串</param>
+            <returns>HtmlDecode解码后的字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.ToHtmlEncode(System.String)">
+            <summary>
+            将字符串进行HtmlEncode编码
+            </summary>
+            <param name="source">待HtmlEncode编码的字符串</param>
+            <returns>HtmlEncode编码后的字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.ToHexString(System.String,System.Text.Encoding)">
+            <summary>
+            将字符串转换为十六进制字符串，默认编码为<see cref="P:System.Text.Encoding.UTF8"/>
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.FromHexString(System.String,System.Text.Encoding)">
+            <summary>
+            将十六进制字符串转换为常规字符串，默认编码为<see cref="P:System.Text.Encoding.UTF8"/>
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.ToHexString(System.Byte[])">
+            <summary>
+            将byte[]编码为十六进制字符串
+            </summary>
+            <param name="bytes">byte[]数组</param>
+            <returns>十六进制字符串</returns>
+        </member>
+        <member name="M:System.StringExtensions.ToHexBytes(System.String)">
+            <summary>
+            将十六进制字符串转换为byte[]
+            </summary>
+            <param name="hexString">十六进制字符串</param>
+            <returns>byte[]数组</returns>
+        </member>
+        <member name="M:System.StringExtensions.ToUnicodeString(System.String)">
+            <summary>
+            将字符串进行Unicode编码，变成形如“\u7f16\u7801”的形式
+            </summary>
+            <param name="source">要进行编号的字符串</param>
+        </member>
+        <member name="M:System.StringExtensions.FromUnicodeString(System.String)">
+            <summary>
+            将形如“\u7f16\u7801”的Unicode字符串解码
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.LowerFirstChar(System.String)">
+            <summary>
+            将驼峰字符串的第一个字符小写
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.UpperFirstChar(System.String)">
+            <summary>
+            将小驼峰字符串的第一个字符大写
+            </summary>
+        </member>
+        <member name="M:System.StringExtensions.LevenshteinDistance(System.String,System.String,System.Double@,System.Boolean)">
+            <summary>
+            计算当前字符串与指定字符串的编辑距离(相似度)
+            </summary>
+            <param name="source">源字符串</param>
+            <param name="target">目标字符串</param>
+            <param name="similarity">输出相似度</param>
+            <param name="ignoreCase">是否忽略大小写</param>
+            <returns>编辑距离</returns>
+        </member>
+        <member name="M:System.StringExtensions.GetSimilarityWith(System.String,System.String,System.Boolean)">
+            <summary>
+            计算两个字符串的相似度，应用公式：相似度=kq*q/(kq*q+kr*r+ks*s)(kq>0,kr>=0,ka>=0)
+            其中，q是字符串1和字符串2中都存在的单词的总数，s是字符串1中存在，字符串2中不存在的单词总数，r是字符串2中存在，字符串1中不存在的单词总数. kq,kr和ka分别是q,r,s的权重，根据实际的计算情况，我们设kq=2，kr=ks=1.
+            </summary>
+            <param name="source">源字符串</param>
+            <param name="target">目标字符串</param>
+            <param name="ignoreCase">是否忽略大小写</param>
+            <returns>字符串相似度</returns>
+        </member>
+        <member name="M:System.StringExtensions.NormalizePath(System.String)">
+            <summary>
+            标准化Path字符串,将 \\ 转换为 /
+            </summary>
+            <param name="path">Path字符串</param>
+        </member>
+        <member name="M:System.StringExtensions.PascalToKebabCase(System.String)">
+            <summary>
+            (Pascal) 命名法 的字符串 改为 短横线分隔式命名
+            例如UserName => user-name
+            </summary>
+        </member>
+        <member name="T:System.Text.StringBuilderExtensions">
+            <summary>
+            StringBuilder 扩展方法类
+            </summary>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimStart(System.Text.StringBuilder)">
+            <summary>
+            去除<seealso cref="T:System.Text.StringBuilder"/>开头的空格
+            </summary>
+            <param name="stringBuilder"></param>
+            <returns>返回修改后的StringBuilder，主要用于链式操作</returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimStart(System.Text.StringBuilder,System.Char)">
+            <summary>
+            去除<seealso cref="T:System.Text.StringBuilder"/>开头的指定<seealso cref="T:System.Char"/>
+            </summary>
+            <param name="stringBuilder"></param>
+            <param name="c">要去掉的<seealso cref="T:System.Char"/></param>
+            <returns></returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimStart(System.Text.StringBuilder,System.Char[])">
+            <summary>
+            去除<seealso cref="T:System.Text.StringBuilder"/>开头的指定字符数组
+            </summary>
+            <param name="stringBuilder"></param>
+            <param name="chars">要去掉的字符数组</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimStart(System.Text.StringBuilder,System.String)">
+            <summary>
+            去除<see cref="T:System.Text.StringBuilder"/>开头的指定的<seealso cref="T:System.String"/>
+            </summary>
+            <param name="stringBuilder"></param>
+            <param name="str">要去掉的<seealso cref="T:System.String"/></param>
+            <returns></returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimEnd(System.Text.StringBuilder)">
+            <summary>
+            去除StringBuilder结尾的空格
+            </summary>
+            <param name="stringBuilder">StringBuilder</param>
+            <returns>返回修改后的StringBuilder，主要用于链式操作</returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimEnd(System.Text.StringBuilder,System.Char)">
+            <summary>
+            去除<see cref="T:System.Text.StringBuilder"/>结尾指定字符
+            </summary>
+            <param name="stringBuilder"></param>
+            <param name="c">要去掉的字符</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimEnd(System.Text.StringBuilder,System.Char[])">
+            <summary>
+            去除<see cref="T:System.Text.StringBuilder"/>结尾指定字符数组
+            </summary>
+            <param name="stringBuilder"></param>
+            <param name="chars">要去除的字符数组</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.TrimEnd(System.Text.StringBuilder,System.String)">
+            <summary>
+            去除<see cref="T:System.Text.StringBuilder"/>结尾指定字符串
+            </summary>
+            <param name="stringBuilder"></param>
+            <param name="str">要去除的字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.Trim(System.Text.StringBuilder)">
+            <summary>
+            去除StringBuilder两端的空格
+            </summary>
+            <param name="stringBuilder">StringBuilder</param>
+            <returns>返回修改后的StringBuilder，主要用于链式操作</returns>
+        </member>
+        <member name="M:System.Text.StringBuilderExtensions.SubString(System.Text.StringBuilder,System.Int32,System.Int32)">
+            <summary>
+            返回<see cref="T:System.Text.StringBuilder"/>从起始位置指定长度的字符串
+            </summary>
+            <param name="stringBuilder"></param>
+            <param name="start">起始位置</param>
+            <param name="length">长度</param>
+            <returns>字符串</returns>
+            <exception cref="T:System.IndexOutOfRangeException">超出字符串索引长度异常</exception>
+        </member>
+    </members>
+</doc>

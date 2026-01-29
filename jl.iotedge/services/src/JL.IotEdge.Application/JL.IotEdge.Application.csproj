@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <RootNamespace>JL.IotEdge</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="DynamicExpresso.Core" Version="2.16.1" />
+      <PackageReference Include="Magicodes.IE.EPPlus" Version="2.7.5.2" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
+      <PackageReference Include="MQTTnet.Extensions.ManagedClient" Version="4.3.6.1152" />
+      <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.5.0" />
+      <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="8.0.0" />
+      <PackageReference Include="System.Management" Version="8.0.0" />
+      <PackageReference Include="Volo.Abp.Account.Application" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.AspNetCore.SignalR" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.AutoMapper" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.Ddd.Application" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.Identity.Application" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.Identity.AspNetCore" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.PermissionManagement.Application" Version="8.1.1" />
+      <PackageReference Include="Volo.Abp.SettingManagement.Application" Version="8.1.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\modules\MqttServer\src\JL.IotEdge.Mqtt.Application\JL.IotEdge.Mqtt.Application.csproj" />
+        <ProjectReference Include="..\..\..\plugins\DriverPluginInterface\DriverPluginInterface.csproj" />
+        <ProjectReference Include="..\..\..\plugins\HandlerPluginInterface\HandlerPluginInterface.csproj" />
+        <ProjectReference Include="..\JL.IotEdge.Domain\JL.IotEdge.Domain.csproj" />
+        <ProjectReference Include="..\JL.IotEdge.Application.Contracts\JL.IotEdge.Application.Contracts.csproj" />
+    </ItemGroup>
+
+
+</Project>

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  
+
+  <PropertyGroup>
+	<TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>JL.IotEdge</RootNamespace>
+  </PropertyGroup>
+
+  
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.Http.Client" Version="8.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JL.IotEdge.Application.Contracts\JL.IotEdge.Application.Contracts.csproj" />
+  </ItemGroup>
+
+ 
+
+</Project>

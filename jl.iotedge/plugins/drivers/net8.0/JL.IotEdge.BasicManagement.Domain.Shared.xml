@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>JL.IotEdge.BasicManagement.Domain.Shared</name>
+    </assembly>
+    <members>
+        <member name="F:JL.IotEdge.BasicManagement.BasicManagementConsts.NameSpace">
+            <summary>名称空间</summary>
+        </member>
+        <member name="F:JL.IotEdge.BasicManagement.BasicManagementConsts.DefaultCultureName">
+            <summary>默认语言</summary>
+        </member>
+    </members>
+</doc>

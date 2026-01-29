@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>JL.IotEdge</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\modules\MqttServer\src\JL.IotEdge.Mqtt.HttpApi\JL.IotEdge.Mqtt.HttpApi.csproj" />
+    <ProjectReference Include="..\JL.IotEdge.Application.Contracts\JL.IotEdge.Application.Contracts.csproj" />
+    <ProjectReference Include="..\JL.IotEdge.Domain.Shared\JL.IotEdge.Domain.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "JL.Handler.System/1.0.0": {
+        "dependencies": {
+          "HandlerPluginInterface": "1.0.0"
+        },
+        "runtime": {
+          "JL.Handler.System.dll": {}
+        }
+      },
+      "HandlerPluginInterface/1.0.0": {
+        "runtime": {
+          "HandlerPluginInterface.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "JL.Handler.System/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "HandlerPluginInterface/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

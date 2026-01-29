@@ -1,0 +1,34 @@
+﻿// Global using directives
+
+global using System;
+global using System.Collections.Generic;
+global using System.IO;
+global using System.Linq;
+global using System.Text;
+global using System.Threading.Tasks;
+global using JL.IotEdge.Data;
+global using JL.IotEdge.Users;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Design;
+global using Microsoft.EntityFrameworkCore.Storage;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Volo.Abp;
+global using Volo.Abp.AuditLogging;
+global using Volo.Abp.AuditLogging.EntityFrameworkCore;
+global using Volo.Abp.BackgroundJobs;
+global using Volo.Abp.Data;
+global using Volo.Abp.DependencyInjection;
+global using Volo.Abp.EntityFrameworkCore;
+global using Volo.Abp.EntityFrameworkCore.Modeling;
+global using Volo.Abp.EntityFrameworkCore.Sqlite;
+global using Volo.Abp.Identity;
+global using Volo.Abp.Identity.EntityFrameworkCore;
+global using Volo.Abp.Modularity;
+global using Volo.Abp.ObjectExtending;
+global using Volo.Abp.PermissionManagement;
+global using Volo.Abp.PermissionManagement.EntityFrameworkCore;
+global using Volo.Abp.SettingManagement;
+global using Volo.Abp.SettingManagement.EntityFrameworkCore;
+global using Volo.Abp.Threading;
+global using Volo.Abp.Users.EntityFrameworkCore;
